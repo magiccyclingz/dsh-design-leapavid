@@ -43,16 +43,16 @@
 
 ## 安装
 
-插件是标准 DSH bundle，三种装法都可用（1.36.5 已发布到 npm）：
+插件是标准 DSH bundle，三种装法都可用（已发布到 npm，**适配 DSH 0.3.0-rc.2**，即 `engines.dsh: ^0.3.0-rc.2`）：
 
 ```text
 # 1) 本地目录（开发 / 自用）
 plugin_manager action=install_bundle target=<本目录绝对路径>
 
 # 2) GitHub 源（仓库已公开，锁定 release tag）
-plugin_manager action=install_bundle target=github:magiccyclingz/dsh-design-leapavid#v1.36.5
+plugin_manager action=install_bundle target=github:magiccyclingz/dsh-design-leapavid#v1.36.17
 
-# 3) npm（已发布，latest = 1.36.5）
+# 3) npm（已发布，latest = 1.36.17）
 plugin_manager action=install_bundle target=dsh-design-leapavid
 ```
 
@@ -118,4 +118,4 @@ node --check index.js && node --check client.js
 
 ## 发布与上架
 
-npm 包 **`dsh-design-leapavid@1.36.5`** 已发布（`npm i -D dsh-design-leapavid`，`latest = 1.36.5`）；仓库已于 2026-11-18 转为 **public**：<https://github.com/magiccyclingz/dsh-design-leapavid>，发布流程、npm 发布前检查与市场条目字段见 [docs/RELEASE.md](./docs/RELEASE.md)；市场条目见 [docs/market-entry.json](./docs/market-entry.json)（**npm 源**，GitHub 源变体保留在 `docs/market-entry.github.json`）。
+npm 包 **`dsh-design-leapavid@1.36.17`** 已发布（`npm i -D dsh-design-leapavid`，`latest = 1.36.17`；需 DSH 0.3.0-rc.2 及以上，旧版 DSH 请装 1.36.15）；仓库已于 2026-11-18 转为 **public**：<https://github.com/magiccyclingz/dsh-design-leapavid>，发布流程、npm 发布前检查与市场条目字段见 [docs/RELEASE.md](./docs/RELEASE.md)；市场条目见 [docs/market-entry.json](./docs/market-entry.json)（**npm 源**，GitHub 源变体保留在 `docs/market-entry.github.json`）。
