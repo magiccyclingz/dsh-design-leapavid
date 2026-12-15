@@ -57,8 +57,8 @@ test('market entry: only documented schema keys, npm source is self-consistent',
 })
 
 test('market entry: coupled entry carries a compat clause and verified list', () => {
-  assert.deepEqual(entry.verified, ['0.2.2-rc.3'])
-  assert.match(entry.description, /已适配 0\.2\.2-rc\.3，详见仓库$/)
+  assert.deepEqual(entry.verified, ['0.3.0-rc.2'])
+  assert.match(entry.description, /已适配 0\.3\.0-rc\.2，详见仓库$/)
 })
 
 test('market entry: icon is https with a floating major, not a pinned version', () => {

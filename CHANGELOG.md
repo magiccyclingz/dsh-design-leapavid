@@ -1,3 +1,11 @@
+## 1.36.16
+
+- 适配 DSH 0.3.0-rc.2（运行时升级到 0.3.0-rc.2 / cordis 4.2.0 后，插件此前因 `incompatible-version` 无法加载）：
+  - `package.json` 新增 `engines.dsh: "^0.3.0-rc.2"` —— DSH 0.3.0 的兼容性闸门优先读 `engines.dsh`（`includePrerelease` 参与判定，`^0.3.0-rc.2` 排除 0.2.x 与 0.4.x）；同时把 peer `@deepseek-ai/dsh-client-ui-conversation` 同步到 `^0.3.0-rc.2`，`react` peer 从 `>=18.0.0` 提高到 `^19.3.1`（DSH 0.3 客户端只提供 React 19.3；本插件只用 `createElement` 与 hooks，无需改渲染代码）。
+  - `design_md` 工具的 `parameters` 改为标准 JSON Schema 对象（`{ type: 'object', properties, required: ['action'] }`）。`ToolDefinition.parameters` 会被原样作为 `input_schema` 发给模型，旧写法（属性表 + 每个属性上的 `required: true`）是从 `defineTool` 的入参误搬过来的；0.3.0 的 `dsh-tools` 仍不做转换。
+- 市场条目（`docs/market-entry*.json`、`docs/hub-registry.json`）的 `verified` 与描述里的「已适配 …」同步更新为 `0.3.0-rc.2`。
+- 新增 `test/compat.test.mjs`（3 项）：清单声明的版本范围、`design_md.parameters` 为对象根 JSON Schema、输出 schema 仍为对象根。
+
 ## 1.36.15
 
 - 版本号补丁：把 staged 队列里的 1.36.14（README 截图更新）一并提升上线，本版无功能变更。

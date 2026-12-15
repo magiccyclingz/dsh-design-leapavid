@@ -552,32 +552,37 @@ function makeTool(ctx, loadStyle) {
       + 'and its style brief. Use it whenever the user asks to build a page, deck or poster in the style of a '
       + 'named brand, or asks what a style contains.',
     parameters: {
-      action: {
-        type: 'string',
-        enum: ['list', 'get'],
-        required: true,
-        description: 'list = search the library; get = read one style by slug.',
+      // ToolDefinition.parameters is a raw JSON Schema object (the shape dsh-tools' defineTool compiles
+      // its property map into), not the property map itself.
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['list', 'get'],
+          description: 'list = search the library; get = read one style by slug.',
+        },
+        query: {
+          type: 'string',
+          description: 'list only: keyword matched against slug, names, category, tags, style keywords and use cases.',
+        },
+        category: {
+          type: 'string',
+          description: 'list only: exact category name, e.g. 品牌官网 / 开发工具 / AI 产品.',
+        },
+        slug: {
+          type: 'string',
+          description: 'get only: the style slug returned by list (e.g. stripe, x.ai, claude).',
+        },
+        withDesign: {
+          type: 'boolean',
+          description: 'get only: also return the full DESIGN.md text (long; only when the detail matters).',
+        },
+        offset: {
+          type: 'number',
+          description: 'list only: start index for paging when the reply says more matches exist (default 0).',
+        },
       },
-      query: {
-        type: 'string',
-        description: 'list only: keyword matched against slug, names, category, tags, style keywords and use cases.',
-      },
-      category: {
-        type: 'string',
-        description: 'list only: exact category name, e.g. 品牌官网 / 开发工具 / AI 产品.',
-      },
-      slug: {
-        type: 'string',
-        description: 'get only: the style slug returned by list (e.g. stripe, x.ai, claude).',
-      },
-      withDesign: {
-        type: 'boolean',
-        description: 'get only: also return the full DESIGN.md text (long; only when the detail matters).',
-      },
-      offset: {
-        type: 'number',
-        description: 'list only: start index for paging when the reply says more matches exist (default 0).',
-      },
+      required: ['action'],
     },
     output: {
       schema: {
