@@ -87,7 +87,7 @@ npm pack --dry-run --json                         # 183 文件 / tarball ~1.1MB 
 - `package.json` 已加 `publishConfig: { access: "public", registry: "https://registry.npmjs.org/" }`，`npm publish` 不需要再带 `--access public`。
 - `scripts.prepublishOnly = "npm test"`：发布前自动跑 39 项测试，失败即中止。
 - `npm pack` 清单已核对：`build/`、`docs/`、`test/` 都不入包（0 命中），`LICENSE` / `README.md` / `CHANGELOG.md` / `THIRD-PARTY-NOTICES.md` / `icon.svg` / `cordis.patch.yml` 齐全，`data/` 169 个文件、`locale/` 5 个文件（含 `list.svg`）。
-- 包名状态：**已发布**，`npm view dsh-design-leapavid version` = `1.36.18`（shasum `100e7bda45278a53229a16517df5961c82aa42f7`，183 文件 / 4.07 MB 解包；`engines.dsh: ^0.4.0-rc.2`）；`0.0.0-stage` 占位版本已 `npm deprecate` 标为占位。
+- 包名状态：**已发布**，`npm view dsh-design-leapavid version` = `1.36.18`（shasum `1cb3789cb4b41abac5d4312d0ec4eb103005605b`，183 文件 / 4.07 MB 解包；`engines.dsh: ^0.4.0-rc.2`）；`0.0.0-stage` 占位版本已 `npm deprecate` 标为占位。
 
 **仍需人工的两步**：
 
