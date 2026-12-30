@@ -1,6 +1,6 @@
 {
   "name": "dsh-design-leapavid",
-  "version": "1.36.17",
+  "version": "1.36.18",
   "type": "module",
   "description": "DSH-Design-LeapAvid · LeapAvid 设计风格库：84 套来自 getdesign.md 的品牌设计语言，在左侧栏浏览网页、幻灯片与信息图案例，一键把选中风格的 token 与交付规范送进当前会话，由 DSH 生成网页 / 幻灯片 / 信息图。",
   "exports": {
@@ -36,7 +36,7 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": ">=4.0.0-rc.1 <4.1.0 || >=4.1.0-rc.1 <4.2.0 || >=4.2.0-rc.1 <5.0.0-0",
-    "@deepseek-ai/dsh-client-ui-conversation": "^0.3.0-rc.2",
+    "@deepseek-ai/dsh-client-ui-conversation": "^0.4.0-rc.2",
     "react": "^19.3.1"
   },
   "peerDependenciesMeta": {
@@ -67,7 +67,7 @@
   ],
   "engines": {
     "node": ">=22.19.0",
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.2"
   },
   "scripts": {
     "test": "node --test",

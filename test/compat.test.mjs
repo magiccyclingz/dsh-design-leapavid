@@ -5,7 +5,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// DSH 0.3.0-rc.2 (cordis 4.2.0) compatibility anchors:
+// DSH 0.4.0-rc.2 (cordis 4.3.0) compatibility anchors:
 //   - dsh-app-boot's plugin compatibility gate reads `engines.dsh` (with includePrerelease) when present
 //   - ToolDefinition.parameters is forwarded verbatim as the model-visible `input_schema`
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -28,8 +28,8 @@ function boot() {
 const tool = boot()
 
 test('manifest declares the DSH runtime range the host compatibility gate reads', () => {
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.2')
-  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-client-ui-conversation'], '^0.3.0-rc.2')
+  assert.equal(pkg.engines.dsh, '^0.4.0-rc.2')
+  assert.equal(pkg.peerDependencies['@deepseek-ai/dsh-client-ui-conversation'], '^0.4.0-rc.2')
   assert.equal(pkg.peerDependencies.react, '^19.3.1')
 })
 

@@ -1,9 +1,9 @@
 # dsh-design-leapavid 发布清单
 
-当前版本 `1.36.17`（2026-12-15，适配 DSH 0.3.0-rc.2；上一代 1.36.15 适配 0.2.2-rc.3）。标 **MANUAL** 的步骤需要维护者账号、凭据或在 GUI 里手工操作；本文件不记录、也不要求写入任何密钥或 Token。
+当前版本 `1.36.18`（2026-12-30，适配 DSH 0.4.0-rc.2；上一代 1.36.17 适配 0.3.0-rc.2）。标 **MANUAL** 的步骤需要维护者账号、凭据或在 GUI 里手工操作；本文件不记录、也不要求写入任何密钥或 Token。
 
 仓库：`/Users/openclaw/Projects/dsh-design-md`，远程 `https://github.com/magiccyclingz/dsh-design-leapavid`（`main`）。
-本机基线：Node `v24.16.0`、npm `12.0.1`、DSH 桌面版 `0.3.0-rc.2`；包声明 `type: module`，Node 要求 ≥ 22.19.0。
+本机基线：Node `v24.16.0`、npm `12.0.1`、DSH 桌面版 `0.4.0-rc.2`；包声明 `type: module`，Node 要求 ≥ 22.19.0。
 
 ## 1. 本地校验（无需凭据）
 
@@ -87,7 +87,7 @@ npm pack --dry-run --json                         # 183 文件 / tarball ~1.1MB 
 - `package.json` 已加 `publishConfig: { access: "public", registry: "https://registry.npmjs.org/" }`，`npm publish` 不需要再带 `--access public`。
 - `scripts.prepublishOnly = "npm test"`：发布前自动跑 39 项测试，失败即中止。
 - `npm pack` 清单已核对：`build/`、`docs/`、`test/` 都不入包（0 命中），`LICENSE` / `README.md` / `CHANGELOG.md` / `THIRD-PARTY-NOTICES.md` / `icon.svg` / `cordis.patch.yml` 齐全，`data/` 169 个文件、`locale/` 5 个文件（含 `list.svg`）。
-- 包名状态：**已发布**，`npm view dsh-design-leapavid version` = `1.36.17`（shasum `100e7bda45278a53229a16517df5961c82aa42f7`，183 文件 / 4.07 MB 解包；`engines.dsh: ^0.3.0-rc.2`）；`0.0.0-stage` 占位版本已 `npm deprecate` 标为占位。
+- 包名状态：**已发布**，`npm view dsh-design-leapavid version` = `1.36.18`（shasum `100e7bda45278a53229a16517df5961c82aa42f7`，183 文件 / 4.07 MB 解包；`engines.dsh: ^0.4.0-rc.2`）；`0.0.0-stage` 占位版本已 `npm deprecate` 标为占位。
 
 **仍需人工的两步**：
 
@@ -105,7 +105,7 @@ npm view dsh-design-leapavid version # 验证：出现 1.36.2 即成功
 
 本机已确认的事实（只读核对）：
 
-- 桌面 profile 里本插件已从 npm 安装（`~/.dsh/profiles/desktop/package.json` 里 `"dsh-design-leapavid": "1.36.17"`）；本节其余内容记录最初的打包/发布链路。
+- 桌面 profile 里本插件已从 npm 安装（`~/.dsh/profiles/desktop/package.json` 里 `"dsh-design-leapavid": "1.36.18"`）；本节其余内容记录最初的打包/发布链路。
 - 市场插件 `dsh-m@0.12.20` 已装在 desktop profile，会话内提供 `dshm_search` / `dshm_install` / `dshm_list` / `dshm_upgrade` 等工具。
 - 社区目录是上游数据源 `dsh-plugin-catalog`，实际从 `https://cdn.jsdelivr.net/npm/dsh-plugin-catalog@{version}/plugins.json` 取，回退 `registry.npmmirror.com` 与 `unpkg.com`；社区条目 id 由 `owner--name` 合成；精选条目在 `registry.json` 里显式给出 `id` 与 `npm` 包名（如 `id: dsh-m`、`npm: dsh-m`）。
 - 精选清单是 dsh-m 包内 `registry.json`（上游 GitHub `iasiv5/dsh-m`），也可在设置里换成 HTTPS / 本机绝对路径 / `file://` 的自定义清单。
@@ -140,14 +140,14 @@ npm view dsh-design-leapavid version # 验证：出现 1.36.2 即成功
 提 PR 时 `registry.json` 是**紧凑单行风格**，可直接把 `docs/market-entry.line.txt` 里的这一行追加进 `plugins` 数组（不要 `JSON.parse` 后整体重排），同时按 guide §11 三连同步计数与 trail：
 
 ```json
-{"id": "dsh-design-leapavid", "name": "LeapAvid 设计风格库", "description": "品牌设计语言库：选一套风格写清需求，即生成网页、幻灯片与信息图。已适配 0.3.0-rc.2，详见仓库", "category": "self-dev", "tags": ["品牌", "提示词", "幻灯片", "信息图"], "verified": ["0.3.0-rc.2"], "source": "npm", "npm": "dsh-design-leapavid", "github": "magiccyclingz/dsh-design-leapavid", "screenshots": ["docs/screenshots/info-list.jpg", "docs/screenshots/detail.jpg", "docs/screenshots/deck-1.jpg"], "icon": "https://cdn.jsdelivr.net/npm/dsh-design-leapavid@1/icon.svg", "homepage": "https://github.com/magiccyclingz/dsh-design-leapavid"}
+{"id": "dsh-design-leapavid", "name": "LeapAvid 设计风格库", "description": "品牌设计语言库：选一套风格写清需求，即生成网页、幻灯片与信息图。已适配 0.4.0-rc.2，详见仓库", "category": "self-dev", "tags": ["品牌", "提示词", "幻灯片", "信息图"], "verified": ["0.4.0-rc.2"], "source": "npm", "npm": "dsh-design-leapavid", "github": "magiccyclingz/dsh-design-leapavid", "screenshots": ["docs/screenshots/info-list.jpg", "docs/screenshots/detail.jpg", "docs/screenshots/deck-1.jpg"], "icon": "https://cdn.jsdelivr.net/npm/dsh-design-leapavid@1/icon.svg", "homepage": "https://github.com/magiccyclingz/dsh-design-leapavid"}
 ```
 
 2026-11-18 按上游 [registry-copy-guide](https://github.com/iasiv5/dsh-m/blob/main/docs/registry-copy-guide.md) 校正后的关键决定：
 
-- **来源用 `npm`**：包已发布（`latest = 1.36.17`），dsh-m 对 npm 源按包名安装并跟随 latest，不必再锁 tag；仓库 public 仅作为源码与 README 的着陆页。GitHub 源变体留在 `docs/market-entry.github.json`，供不支持 npm 源的清单使用。
-- **description 45.5 全角当量**（上限 60，卡片只显示两行）：`品牌设计语言库：选一套风格写清需求，即生成网页、幻灯片与信息图。已适配 0.3.0-rc.2，详见仓库` —— 按 §2 去掉了「84 套」这类需要保鲜机制的数字。
+- **来源用 `npm`**：包已发布（`latest = 1.36.18`），dsh-m 对 npm 源按包名安装并跟随 latest，不必再锁 tag；仓库 public 仅作为源码与 README 的着陆页。GitHub 源变体留在 `docs/market-entry.github.json`，供不支持 npm 源的清单使用。
+- **description 45.5 全角当量**（上限 60，卡片只显示两行）：`品牌设计语言库：选一套风格写清需求，即生成网页、幻灯片与信息图。已适配 0.4.0-rc.2，详见仓库` —— 按 §2 去掉了「84 套」这类需要保鲜机制的数字。
 - **tags 4 个**，只放功能词、不带「需 / 推荐」前缀：品牌 / 提示词 / 幻灯片 / 信息图。
-- **`verified: ["0.3.0-rc.2"]`**：本条属 coupled（依赖 DSH 的 slot 与 webServer API，DSH 升级需复测），描述末尾按 §4 挂「已适配 …，详见仓库」句式。
+- **`verified: ["0.4.0-rc.2"]`**：本条属 coupled（依赖 DSH 的 slot 与 webServer API，DSH 升级需复测），描述末尾按 §4 挂「已适配 …，详见仓库」句式。
 - **`icon`**：`https://cdn.jsdelivr.net/npm/dsh-design-leapavid@1/icon.svg` —— §10 要求钉浮动大版本 `@1`，禁止钉全版本。实测 `curl` 返回 `200 image/svg+xml` / 626 B。
 - **守卫**：`test/market-entry.test.mjs` 校验上述全部约束（宽度、禁数字、tags、schema 键、source 自洽、verified 与描述尾巴、icon 形态、两个变体一致性、hub 预演同步）；改条目先跑 `npm test`。

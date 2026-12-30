@@ -1,3 +1,11 @@
+## 1.36.18
+
+- 适配 DSH 0.4.0-rc.2（运行时升级到 0.4.0-rc.2 / cordis 4.3.0 后，旧 `engines.dsh: "^0.3.0-rc.2"` 使插件被主机的 `incompatible-version` 闸门拒绝加载）：
+  - `engines.dsh` 改为 `^0.4.0-rc.2`；peer `@deepseek-ai/dsh-client-ui-conversation` 同步到 `^0.4.0-rc.2`；`react` peer 保持 `^19.3.1`（0.4.0-rc.2 客户端内置 React 仍为 19.3.1）。
+  - 对照 0.3.0-rc.2 → 0.4.0-rc.2 的升级指引与本机运行时源码复查插件用到的 API：`ctx.effect`、`ctx.webServer.register`（仍支持 kind: prefix）、`ctx.tools.register`（`parameters` 仍原样作为 input_schema）、`ctx.slots.inject/register`、`ctx.locale.getLocale`、`ctx.get("sessions")` → `sessions.list.getSnapshot()` / `sessions.binding(id).session.prompt(content, mode)`、`layout.selectPanel(null)` 与 `window.__ModuleLoader__.load` 均仍在；未使用被移除的 session/page、session/search 一元端点、timer、workspace、agentLoop 等接口，因此本版只有版本范围与文档更新，无渲染或业务代码改动。
+- 市场条目（`docs/market-entry*.json`、`docs/hub-registry.json`）的 `verified` 与描述里的「已适配 …」同步更新为 `0.4.0-rc.2`；`docs/RELEASE.md`、`README.md` 与本目录同步。
+- `test/compat.test.mjs` 的版本锚点更新为 `0.4.0-rc.2`。
+
 ## 1.36.17
 
 - 版本号补丁：把 staged 队列里的 1.36.16（适配 DSH 0.3.0-rc.2）一并提升上线，本版无功能变更。
